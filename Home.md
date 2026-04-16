@@ -12,7 +12,7 @@ Crossroads is a modern server-core plugin for Paper and Spigot servers, designed
 - 🎒 Rich kits with permissions, cooldowns, costs, and profile restrictions
 - 🛡️ Moderation tools, staff utilities, inspection tools, and staff logs
 - 💾 YAML, SQLite, and MySQL persistence
-- 🧩 PlaceholderAPI, Coffers, Vault, and AegisGuard integration
+- 🧩 PlaceholderAPI, Coffers, Vault, AegisGuard, WorldGuard, GriefPrevention, Lands, Residence, Towny, and PlotSquared integration
 - 🔌 Module SPI support for custom extensions
 
 ---
@@ -42,3 +42,13 @@ Crossroads is a modern server-core plugin for Paper and Spigot servers, designed
 ## 🏷️ Version
 
 This wiki matches **Crossroads `0.1.0`**.
+
+It includes the current protection compatibility layer for:
+
+- AegisGuard
+- WorldGuard
+- GriefPrevention
+- Lands
+- Residence
+- Towny
+- PlotSquared
