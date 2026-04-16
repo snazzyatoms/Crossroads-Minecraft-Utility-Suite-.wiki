@@ -131,13 +131,45 @@ rtp:
 
 ---
 
-## 🛡️ AegisGuard Settings
+## 🛡️ Protection Compatibility
+
+Crossroads can respect external protection plugins during teleports and RTP.
+
+```yml
+protection:
+  enabled: true
+  teleport-respect-entry: true
+  rtp-avoid-protected-areas: true
+  providers:
+    aegisguard: true
+    worldguard: true
+    griefprevention: true
+    lands: true
+    residence: true
+    towny: true
+    plotsquared: true
+```
+
+What these settings do:
+
+- `enabled`: turns the protection compatibility layer on or off
+- `teleport-respect-entry`: blocks Crossroads teleports into protected destinations the player should not enter
+- `rtp-avoid-protected-areas`: makes `/rtp` skip protected destinations when possible
+- `providers.*`: enables or disables individual adapters without removing the rest
+
+---
+
+## 🛡️ AegisGuard Compatibility Settings
+
+Older AegisGuard-specific keys still exist for backward compatibility and AegisGuard-specific extras.
 
 ```yml
 aegisguard:
   teleport-respect-entry: true
   rtp-avoid-protected-plots: true
 ```
+
+Crossroads now prefers the shared `protection.*` settings for general protection behavior.
 
 ---
 
