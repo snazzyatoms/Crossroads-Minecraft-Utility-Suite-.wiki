@@ -42,19 +42,37 @@ Possible causes:
 
 - the world is listed in `rtp.disabled-worlds`
 - Crossroads cannot find a safe location
-- AegisGuard compatibility is skipping protected plots
+- protection compatibility is skipping protected claims, plots, regions, or town blocks
+- one or more protection providers are enabled in `protection.providers.*`
 
 ---
 
 ## 🛡️ Teleports Are Being Blocked
 
-If AegisGuard is installed, Crossroads can respect plot entry restrictions.
+Crossroads can now respect supported protection plugins when teleports would land inside protected areas.
 
 Check:
 
-- `aegisguard.teleport-respect-entry`
-- whether the destination is inside a protected plot
-- whether the player has access to that plot
+- `protection.enabled`
+- `protection.teleport-respect-entry`
+- the relevant entries under `protection.providers.*`
+- whether the destination is inside a protected claim, plot, region, land, residence, or town block
+- whether the player has access in the relevant protection plugin
+
+Use `/crossroads about` to see which protection providers Crossroads currently detected.
+
+---
+
+## 🔗 A Protection Plugin Is Installed But Not Being Used
+
+Check:
+
+- the plugin is installed and enabled before Crossroads finishes startup
+- the adapter is enabled under `protection.providers.*`
+- the plugin name matches one of the supported providers
+- Crossroads startup diagnostics mention the detected protection providers
+
+If the provider is missing from diagnostics, Crossroads did not hook into it successfully.
 
 ---
 
