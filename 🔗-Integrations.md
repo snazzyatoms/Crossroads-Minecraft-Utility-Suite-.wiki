@@ -1,4 +1,53 @@
-Crossroads includes optional integration support for several external plugins.
+Crossroads includes optional integration support for economy plugins, protection plugins, placeholders, migration tooling, and external modules.
+
+---
+
+## 🛡️ Protection Plugins
+
+Crossroads now includes a shared protection compatibility layer for the major protection plugins server owners commonly run.
+
+Currently supported providers:
+
+- AegisGuard
+- WorldGuard
+- GriefPrevention
+- Lands
+- Residence
+- Towny
+- PlotSquared
+
+When one or more of these plugins are present, Crossroads can:
+
+- respect protected destinations during `/home`, `/warp`, `/spawn`, `/back`, and teleport request travel
+- keep `/rtp` away from protected claims, plots, regions, or town blocks when enabled
+- report detected providers in startup diagnostics and `/crossroads about`
+- expose protection provider placeholders through PlaceholderAPI
+
+Protection behavior is controlled in `config.yml` under:
+
+```yml
+protection:
+  enabled: true
+  teleport-respect-entry: true
+  rtp-avoid-protected-areas: true
+  providers:
+    aegisguard: true
+    worldguard: true
+    griefprevention: true
+    lands: true
+    residence: true
+    towny: true
+    plotsquared: true
+```
+
+### 🛡️ AegisGuard Extras
+
+AegisGuard still has additional Crossroads-specific extras beyond the shared protection layer.
+
+When AegisGuard is installed, Crossroads can also:
+
+- expose AegisGuard placeholders through Crossroads
+- use AegisGuard ClaimBlocks as an optional cost source
 
 ---
 
@@ -25,19 +74,6 @@ This keeps Crossroads compatible with many traditional economy plugins when Coff
 
 ---
 
-## 🛡️ AegisGuard
-
-Crossroads supports **AegisGuard `1.2.7`** at runtime.
-
-When AegisGuard is installed, Crossroads can:
-
-- respect protected plot entry rules during Crossroads teleports
-- avoid protected plots during RTP
-- expose AegisGuard placeholders through Crossroads
-- use AegisGuard ClaimBlocks as an optional cost source
-
----
-
 ## 🧩 PlaceholderAPI
 
 Crossroads registers placeholders when PlaceholderAPI is present and enabled.
@@ -46,6 +82,10 @@ Examples:
 
 - `crossroads_storage`
 - `crossroads_economy_provider`
+- `crossroads_protection_plugins`
+- `crossroads_protection_count`
+- `crossroads_protection_here`
+- `crossroads_protection_here_plugin`
 - `crossroads_nick`
 - `crossroads_mail_unread`
 - `crossroads_muted`
